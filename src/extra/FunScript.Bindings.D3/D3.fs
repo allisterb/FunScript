@@ -644,6 +644,7 @@ type [<AllowNullLiteral>] D3 =
 
 [<AutoOpen>]
 module Globals =
+    [<JSEmitInline("D3")>]
     let d3 = createEmpty<D3>()
 
     let z = {|Diameter = 10 |}

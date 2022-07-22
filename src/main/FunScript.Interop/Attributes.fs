@@ -20,13 +20,7 @@ type JSEmitInlineAttribute(emit:string) =
 
 type EmitAttribute = JSEmitInlineAttribute
 
-/// Compile union type as string literal
-[<AttributeUsage(AttributeTargets.Class)>]
-type StringUnionAttribute() =
-    inherit Attribute()
-    new (caseRules: CaseRules) = StringUnionAttribute()
-
-and CaseRules =
+type CaseRules =
     | None = 0
     /// FooBar -> fooBar
     | LowerFirst = 1
@@ -37,4 +31,17 @@ and CaseRules =
     /// FooBar -> foo-bar
     | KebabCase = 4
 
+/// Compile union type as string literal
+[<AttributeUsage(AttributeTargets.Class)>]
+type StringUnionAttribute() =
+    inherit Attribute()
+
+/// Compile union type as string literal
 type StringEnumAttribute = StringUnionAttribute
+
+/// Rule for the cases of names emitted
+type NameCaseAttribute(caseRules: CaseRules) =
+    inherit Attribute()
+    member x.CaseRules = caseRules
+
+type LowerCaseFirstAttribute() = inherit NameCaseAttribute(CaseRules.LowerFirst)

@@ -8,7 +8,7 @@ open FunScript.Bindings
 type CoordsMethod = COORDS_BY_USER= 0x0001 | COORDS_BY_SCREEN= 0x0002
 
 /// Constructs a new Board object.
-type [<AllowNullLiteral>] Board =
+type [<AllowNullLiteral; AbstractClass>] Board =
     /// Board is in no special mode, objects are highlighted on mouse over and objects may be
     /// clicked to start drag&drop.
     abstract BOARD_MODE_NONE: float
@@ -688,7 +688,9 @@ type [<AllowNullLiteral>] Board =
     /// <tt>&lt;macro-name&gt; = Macro(A, B, C) { <Command in JSXGraph Construction syntax>; ...<Command in Construct syntax>; }</tt><br />
     /// and adds it as a macro so it can be used in the JSXGraph Construction Syntax.</summary>
     /// <param name="string">- A string like the one in the methods description.</param>
-    abstract addMacro: string: string -> unit
+    abstract addMacro: string: string -> unit    
+    [<Emit "new $0($1...)">] 
+    static member Create: container: string * renderer: Renderer * id: string * origin: Coords * zoomX: float * zoomY: float * unitX: float * unitY: float * canvasWidth: float * canvasHeight: float * attributes: obj option -> Board = stub
 
 /// Constructs a new Coordinates object.
 and [<AllowNullLiteral;AbstractClass>] Coords =

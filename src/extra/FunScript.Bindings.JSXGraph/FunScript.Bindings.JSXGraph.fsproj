@@ -8,11 +8,17 @@
     <Compile Include="Constants.fs" />
     <Compile Include="Options.fs" />
     <Compile Include="Board.fs" />
+    <Compile Include="JSXGraph.fs" />
   </ItemGroup>
 
   <ItemGroup>
     <ProjectReference Include="..\..\main\FunScript.Bindings.Base\FunScript.Bindings.Base.fsproj" />
     <ProjectReference Include="..\..\main\FunScript.Interop\FunScript.Interop.NETStandard.fsproj" />
-  </ItemGroup> 
+  </ItemGroup>
 
+  <ItemGroup>
+    <PackageReference Update="FSharp.Core" Version="4.3.4" />
+  </ItemGroup>
+
+  
 </Project>
