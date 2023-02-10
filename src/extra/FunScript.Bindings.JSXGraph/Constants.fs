@@ -1,8 +1,8 @@
-﻿namespace FunScript.Bindings.JXG
+﻿namespace FunScript.Bindings.JSXGraph
 
 open FunScript
 
-[<AutoOpen;JS>]
+[<JS>]
 module Constants =
     // object types
     [<Literal>] 

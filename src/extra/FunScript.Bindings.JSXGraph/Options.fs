@@ -1,4 +1,4 @@
-﻿namespace FunScript.Bindings.JXG
+﻿namespace FunScript.Bindings.JSXGraph
 
 open FunScript
 open FunScript.Bindings
@@ -184,3 +184,12 @@ type TickOptions = {
     precision: float
     ticksDistance: float
 }
+
+type [<AllowNullLiteral>] PrecisionOptions =
+    abstract enabled: bool option with get, set
+    abstract epsilon: float option with get, set
+    abstract hasPoint: float option with get, set
+    abstract mouse: float option with get, set
+    abstract pen: float option with get, set
+    abstract touch: float option with get, set
+    abstract touchMax: float option with get, set
