@@ -3,47 +3,23 @@
 open FunScript
 open FunScript.Bindings
 
-(*
-[<JS>]
+[<JS;AutoOpen>]
 module Globals =
-    let defaultBoardInitOptions =
-    {
-        boundingbox = [|-5; 5; 5; -5|]
-        maxBoundingBox = [||]
-        zoomFactor = 1.0f
-        zoomX = 1.0f
-        zoomY = 1.0f
-        showCopyright = false
-        axis = U2.Case1
-        defaultAxes: XYAxesOptions
-        showNavigation:bool
-        showZoom: bool
-        showReload: bool
-        showScreenshot: bool
-        screenshot: ScreenshotOptions
-        showFullscreen: bool
-        fullscreen: FullscreenOptions
-        showClearTraces: bool
-        keepAspectRatio: bool
-        ignoreLabels: bool
-        maxNameLength: int
-        document: bool
-        takeFirst: bool
-        takeSizeFromFile: bool
-        renderer: Renderer
-        animationDelay: int
-        registerEvents: bool
-        minimizeReflow: string
-        offsetX: int 
-        offsetY: int
-        zoom: ZoomOptions
-        pan: PanOptions
-        selection: SelectionOptions
-    }
-    *)
+    type Board with
+        [<Emit("JXG.JSXGraph.create({0}, {1}, {2})")>]
+        member __.create(element:string, dim:int array, attributes:obj) = stub<Point>
+
+        [<Emit("JXG.JSXGraph.create('point', {0}, {1})")>]
+        member __.createPoint(dim:float array, attributes:obj) = stub<Point>
+
+        [<Emit("JXG.JSXGraph.create('polygon', {0}, {1})")>]
+        member __.createPolygon(children: GeometryElement array, attributes:obj) = stub<Polygon>
+
+
 [<JS;RequireQualifiedAccess>]
 module JXG =
     type JSXGraph() =
         [<Emit("JXG.JSXGraph.initBoard({0}, {1})")>]
-        static member initBoard(dx:string, attr:BoardInitOptions) = stub<Board>
+        static member initBoard(box:string, attr:obj) = stub<Board>
 
+        
