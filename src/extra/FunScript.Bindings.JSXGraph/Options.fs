@@ -8,7 +8,7 @@ type JessieCodeOptions = {
     compiled: bool
 }
 
-type BoardOptions = {
+type BoardInitOptions = {
     boundingbox: int array 
     maxBoundingBox: int array
     zoomFactor: float

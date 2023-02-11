@@ -19,6 +19,7 @@ let private creation =
       function
       | Patterns.NewRecord(recType, exprs) ->
          let decls, refs = Reflection.getDeclarationAndReferences (|Split|) exprs
+         (*
          if recType.Name = typeof<Ref<obj>>.Name then
             let propNames = Reflection.getRecordVars recType |> List.map (fun v -> v.Name)
             let fields = List.zip propNames refs
@@ -28,6 +29,11 @@ let private creation =
             let cons = Reflection.getRecordConstructorVar compiler recType
             [ yield! decls |> Seq.concat 
               yield returnStrategy.Return <| New(cons, refs) ]
+         *)
+         let propNames = Reflection.getRecordVars recType |> List.map (fun v -> v.Name)
+         let fields = List.zip propNames refs
+         [ yield! decls |> Seq.concat 
+           yield returnStrategy.Return <| Object fields ]
       | _ -> []
 
 let components = [ creation ]
