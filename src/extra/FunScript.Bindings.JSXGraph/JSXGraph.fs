@@ -10,9 +10,18 @@ module Globals =
 
         [<Emit("{0}.create('point', {1}, {2})")>]
         member __.createPoint(dim:float array, attributes:obj) = stub<Point>
+        
+        [<Emit("{0}.create('line', {1}, {2})")>]
+        member __.createLine(children: Point array, attributes:obj) = stub<Line>
+
+        [<Emit("{0}.create('line', {1}, {2})")>]
+        member __.createLine(children: float array, attributes:obj) = stub<Line>
+        
+        [<Emit("{0}.create('polygon', {1}, {2})")>]
+        member __.createPolygon(children: Point array, attributes:obj) = stub<Polygon>
 
         [<Emit("{0}.create('polygon', {1}, {2})")>]
-        member __.createPolygon(children: GeometryElement array, attributes:obj) = stub<Polygon>
+        member __.createPolygon(children: float array array, attributes:obj) = stub<Polygon>
 
 
 [<JS;RequireQualifiedAccess>]

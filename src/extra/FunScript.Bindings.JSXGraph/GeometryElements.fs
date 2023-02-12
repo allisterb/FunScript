@@ -250,3 +250,15 @@ type [<AllowNullLiteral>] PolygonalChainAttributes =
 type [<AllowNullLiteral>] PolygonalChainOptions =
     inherit PolygonOptions
 
+type [<AllowNullLiteral>] Line =
+    inherit GeometryElement
+    /// Startpoint of the line.
+    abstract point1: Point with get, set
+    /// Endpoint of the line.
+    abstract point2: Point with get, set
+    /// Determines the angle between the positive x axis and the line.
+    abstract getAngle: unit -> float
+    /// The distance between the two points defining the line.
+    abstract L: unit -> float
+    /// Sets an arbitrary number of attributes.
+    abstract setAttribute: attributes: LineAttributes -> Line
