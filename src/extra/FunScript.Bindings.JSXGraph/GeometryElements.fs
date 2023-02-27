@@ -1376,3 +1376,277 @@ type [<StringEnum>] [<RequireQualifiedAccess>] ChartAttributesChartStyle =
     | Bar
     | Pie
     | Line
+
+type [<AllowNullLiteral>] Button =
+    inherit Text
+    /// Sets an arbitrary number of attributes.
+    abstract setAttribute: attributes: ButtonAttributes -> Button
+
+and [<AllowNullLiteral>] ButtonAttributes =
+    inherit TextAttributes
+    /// Control the attribute "disabled" of the HTML button.
+    /// Default Value: false.
+    abstract disabled: bool option with get, set
+
+type [<AllowNullLiteral>] Cardinalspline =
+    inherit Curve
+
+type [<AllowNullLiteral>] CardinalsplineAttributes =
+    inherit CurveAttributes
+    abstract createPoints: bool option with get, set
+    abstract isArrayOfCoordinates: bool option with get, set
+    abstract points: PointAttributes option with get, set
+
+type [<AllowNullLiteral>] CardinalsplineOptions =
+    inherit CurveOptions
+    abstract createPoints: bool option with get, set
+    abstract isArrayOfCoordinates: bool option with get, set
+    abstract points: PointOptions option with get, set
+
+type [<AllowNullLiteral>] Chart =
+    inherit GeometryElement
+
+type [<AllowNullLiteral>] ChartStatic =
+    /// <param name="board" />
+    /// <param name="attributes" />
+    /// <param name="type" />
+    /// <param name="oclass" />
+    abstract Create: board: Board * attributes: GeometryElementAttributes * ``type``: float * oclass: float -> Chart
+
+type [<AllowNullLiteral>] ChartAttributes =
+    inherit GeometryElementAttributes
+    abstract center: PointSpecification option with get, set
+    abstract chartStyle: ChartAttributesChartStyle with get, set
+    abstract colors: ResizeArray<string> option with get, set
+    abstract fillcolor: string option with get, set
+    /// Gradient type.
+    abstract gradient: string option with get, set
+    abstract highlightcolors: ResizeArray<string> option with get, set
+    abstract highlightonsector: bool option with get, set
+    abstract highlightbysize: bool option with get, set
+    abstract label: LabelOptions option with get, set
+    abstract labels: ResizeArray<string> option with get, set
+    abstract withLines: bool option with get, set
+
+type [<AllowNullLiteral>] Checkbox =
+    inherit Text
+    abstract rendNodeCheckbox: HTMLInputElement with get, set
+    abstract Value: unit -> bool
+
+type [<AllowNullLiteral>] CheckboxAttributes =
+    inherit TextAttributes
+    abstract ``checked``: bool option with get, set
+
+
+
+type [<AllowNullLiteral>] CircumcircleSector =
+    inherit Sector
+
+type [<AllowNullLiteral>] CircumcircleSectorAttributes =
+    inherit SectorAttributes
+
+type [<AllowNullLiteral>] CircumcircleSectorOptions =
+    inherit SectorOptions
+    abstract useDirection: bool option with get, set
+    abstract point: PointOptions option with get, set
+
+type [<AllowNullLiteral>] Comb =
+    inherit Curve
+
+type [<AllowNullLiteral>] CombAttributes =
+    inherit CurveAttributes
+    abstract angle: float option with get, set
+    abstract curve: CurveAttributes option with get, set
+    abstract point1: PointAttributes option with get, set
+    abstract point2: PointAttributes option with get, set
+    abstract frequency: float option with get, set
+    abstract reverse: bool option with get, set
+    abstract width: float option with get, set
+
+type [<AllowNullLiteral>] CombOptions =
+    inherit CurveOptions
+    abstract angle: float option with get, set
+    abstract curve: CurveOptions option with get, set
+    abstract point1: PointOptions option with get, set
+    abstract point2: PointOptions option with get, set
+    abstract frequency: float option with get, set
+    abstract reverse: bool option with get, set
+    abstract width: float option with get, set
+    /// Control the attribute "disabled" of the HTML checkbox.
+    /// Default value is false.
+    abstract disabled: bool option with get, set
+
+type [<AllowNullLiteral>] LayerOptions =
+    abstract numlayers: float option with get, set
+    abstract text: float option with get, set
+    abstract point: float option with get, set
+    abstract glider: float option with get, set
+    abstract arc: float option with get, set
+    abstract line: float option with get, set
+    abstract circle: float option with get, set
+    abstract curve: float option with get, set
+    abstract turtle: float option with get, set
+    abstract polygon: float option with get, set
+    abstract sector: float option with get, set
+    abstract angle: float option with get, set
+    abstract integral: float option with get, set
+    abstract axis: float option with get, set
+    abstract ticks: float option with get, set
+    abstract grid: float option with get, set
+    abstract image: float option with get, set
+    abstract trace: float option with get, set
+    abstract unused0: float option with get, set
+    abstract unused1: float option with get, set
+    abstract unused2: float option with get, set
+    abstract unused3: float option with get, set
+    abstract unused4: float option with get, set
+    abstract unused5: float option with get, set
+    abstract unused6: float option with get, set
+    abstract unused7: float option with get, set
+    abstract unused8: float option with get, set
+    abstract unused9: float option with get, set
+
+type [<AllowNullLiteral>] NavbarOptions =
+    /// Default is '#333333'.
+    abstract strokeColor: string option with get, set
+    /// Default is 'transparent'.
+    abstract fillColor: string option with get, set
+    /// Default is '#aaaaaa'.
+    abstract highlightFillColor: string option with get, set
+    /// Default is '2px'.
+    abstract padding: string option with get, set
+    /// Default is 'absolute'.
+    abstract position: string option with get, set
+    /// Default is '14px'.
+    abstract fontSize: string option with get, set
+    /// Default is 'pointer'.
+    abstract cursor: string option with get, set
+    /// Default is '100'.
+    abstract zIndex: string option with get, set
+    /// Default is '5px'.
+    abstract right: string option with get, set
+    /// Default is '5px'.
+    abstract bottom: string option with get, set
+
+
+type [<AllowNullLiteral>] TapemeasureAttributes =
+    inherit LineAttributes
+    abstract label: LabelOptions option with get, set
+    abstract point1: PointAttributes option with get, set
+    abstract point2: PointAttributes option with get, set
+    abstract digits: float option with get, set
+    abstract ticks: TicksAttributes option with get, set
+    abstract withLabel: bool option with get, set
+    abstract withTicks: bool option with get, set
+
+type [<AllowNullLiteral>] TapemeasureOptions =
+    inherit LineOptions
+    abstract digits: float option with get, set
+
+type [<AllowNullLiteral>] Tracecurve =
+    inherit Curve
+
+type [<AllowNullLiteral>] TracecurveAttributes =
+    inherit CurveAttributes
+    abstract numberPoints: float option with get, set
+
+type [<AllowNullLiteral>] TracecurveOptions =
+    inherit CurveOptions
+    abstract numberPoints: float option with get, set
+
+type [<StringEnum>] [<RequireQualifiedAccess>] TransformationType =
+    | Generic
+    | Reflect
+    | Rotate
+    | Scale
+    | Shear
+    | Translate
+
+type [<AllowNullLiteral>] TurtleOptions =
+    inherit GeometryElementOptions
+    abstract arrow: ArrowOptions option with get, set
+
+type [<AllowNullLiteral>] JXGOptions =
+    abstract angle: AngleOptions with get, set
+    abstract arc: ArcAttributes with get, set
+    abstract arrow: ArrowAttributes with get, set
+    abstract axis: AxisAttributes with get, set
+    abstract bisector: BisectorAttributes with get, set
+    abstract bisectorlines: {| line1: BisectorAttributes option; line2: BisectorAttributes option |} with get, set
+    abstract board: obj with get, set
+    abstract button: ButtonAttributes with get, set
+    abstract cardinalspline: CardinalsplineAttributes with get, set
+    abstract chart: ChartAttributes with get, set
+    abstract checkbox: CheckboxAttributes with get, set
+    abstract circle: CircleOptions with get, set
+    abstract circumcircle: CircumcircleOptions with get, set
+    abstract circumcirclearc: CircumcircleArcOptions with get, set
+    abstract circumcirclesector: CircumcircleSectorOptions with get, set
+    abstract comb: CombOptions with get, set
+    abstract conic: ConicOptions with get, set
+    abstract curve: CurveOptions with get, set
+    abstract elements: GeometryElementAttributes with get, set
+    abstract glider: GliderOptions with get, set
+    abstract grid: GridOptions with get, set
+    abstract group: GroupOptions with get, set
+    abstract jc: {| enabled: bool option; compile: bool option |} with get, set
+    abstract hatch: HatchAttributes with get, set
+    abstract htmlslider: SliderOptions with get, set
+    abstract image: ImageOptions with get, set
+    abstract incircle: IncircleOptions with get, set
+    abstract inequality: InequalityOptions with get, set
+    abstract infobox: InfoboxOptions with get, set
+    abstract integral: IntegralOptions with get, set
+    abstract input: InputOptions with get, set
+    abstract intersection: IntersectionOptions with get, set
+    abstract label: LabelOptions with get, set
+    /// Default ordering of the layers.
+    abstract layer: LayerOptions with get, set
+    abstract legend: LegendOptions with get, set
+    abstract line: LineOptions with get, set
+    abstract locus: LocusOptions with get, set
+    abstract metapostspline: CardinalsplineOptions with get, set
+    abstract mirrorelement: MirrorelementOptions with get, set
+    /// Options that are used by the navigation bar.
+    abstract navbar: NavbarOptions with get, set
+    abstract normal: NormalOptions with get, set
+    abstract orthogonalprojection: OrthogonalprojectionOptions with get, set
+    abstract ``parallel``: ParallelOptions with get, set
+    abstract perpendicular: PerpendicularOptions with get, set
+    abstract perpendicularsegment: PerpendicularSegmentOptions with get, set
+    abstract point: PointOptions with get, set
+    abstract polygon: PolygonOptions with get, set
+    abstract polygonalchain: PolygonalChainOptions with get, set
+    /// Precision options.
+    abstract precision: PrecisionOptions with get, set
+    abstract prescribedangle: PrescribedAngleOptions with get, set
+    abstract reflection: ReflectionOptions with get, set
+    abstract regularpolygon: RegularPolygonOptions with get, set
+    abstract riemannsum: RiemannsumOptions with get, set
+    abstract sector: SectorOptions with get, set
+    abstract segment: SegmentOptions with get, set
+    abstract semicircle: SemicircleOptions with get, set
+    abstract slider: SliderOptions with get, set
+    /// Abbreviations of properties.
+    abstract shortcuts: JXGSettingsShortcuts with get, set
+    abstract slopetriangle: SlopetriangleOptions with get, set
+    abstract stepfunction: StepfunctionOptions with get, set
+    abstract takeSizeFromFile: bool option with get, set
+    abstract tapemeasure: TapemeasureOptions with get, set
+    abstract ticks: TicksOptions with get, set
+    abstract text: TextOptions with get, set
+    abstract tracecurve: TracecurveOptions with get, set
+    abstract turtle: TurtleOptions with get, set
+
+type [<AllowNullLiteral>] JXGSettings =
+    abstract grid: GridOptions with get, set
+    /// Default ordering of the layers.
+    abstract layer: LayerOptions with get, set
+    /// Options that are used by the navigation bar.
+    abstract navbar: NavbarOptions with get, set
+    abstract point: PointAttributes with get, set
+    /// Precision options.
+    abstract precision: PrecisionOptions with get, set
+    /// Abbreviations of properties.
+    abstract shortcuts: JXGSettingsShortcuts with get, set
+    abstract text: TextOptions with get, set

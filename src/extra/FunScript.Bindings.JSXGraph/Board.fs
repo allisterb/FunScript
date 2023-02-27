@@ -461,7 +461,37 @@ and [<AllowNullLiteral>] Board =
     /// Default is false.
     abstract reducedUpdate: bool with get, set
     //abstract removeEvent: unit->unit with get,set
-
+    /// If reducedUpdate is set to true then only the dragged element and few (e.g. 2) following elements are updated during mouse move.
+    /// On mouse up the whole construction is updated.
+    /// This enables us to be fast even on very slow devices.
+    /// 
+    abstract removeEvent: Function with get, set
+    /// JessieCode
+    
+    //abstract jc: JessieCode with get, set
+    
+    //abstract options: JXGSettings with get, set
+    
+    abstract renderer: {| dumpToCanvas: string -> unit; dumpToDataURI: unit -> string |} with get, set
+    /// A bounding box for the selection.
+    abstract selectingBox: float * float * float * float with get, set
+    /// A flag which tells us if the board is in the selecting mode.
+    abstract selectingMode: bool with get, set
+    /// Keeps track on touched elements, like JXG.Board#mouse does for mouse events.
+    abstract touches: ResizeArray<obj> with get, set
+    /// Contains the last time (epoch, msec) since the last touchMove event which was not thrown away or since touchStart because Android's Webkit browser fires too much of them.
+    abstract touchMoveLast: float with get, set
+    abstract takeSizeFromFile: bool with get, set
+    /// The number of pixels which represent one unit in user-coordinates in x direction.
+    abstract unitX: float with get, set
+    /// The number of pixels which represent one unit in user-coordinates in y direction.
+    abstract unitY: float with get, set
+    /// The update quality of the board.
+    abstract updateQuality: float with get, set
+    /// Zoom factor in the X direction.
+    abstract zoomX: float with get, set
+    /// Zoom factor in the Y direction.
+    abstract zoomY: float with get, set
 /// This is the basic class for geometry elements like points, circles and lines.
 and [<AllowNullLiteral>] GeometryElement =
     /// Reference to the board associated with the element.
@@ -626,6 +656,8 @@ and [<AllowNullLiteral>] GeometryElement =
     /// </summary>
     /// <returns>Reference to the element.</returns>
     abstract update: unit -> GeometryElement
+
+
 
 and [<AllowNullLiteral>] BoardElementsByName =
     [<EmitIndexer>] abstract Item: name: string -> GeometryElement with get, set
