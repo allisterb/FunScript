@@ -26,12 +26,60 @@ type [<StringEnum>] [<RequireQualifiedAccess>] TicksOptionsType =
     | Linear
     | Polar
 
+
+
+type [<StringEnum>] [<RequireQualifiedAccess>] AnchorX =
+    | Auto
+    | Left
+    | Middle
+    | Right
+
+type [<StringEnum>] [<RequireQualifiedAccess>] AnchorY =
+    | Auto
+    | Top
+    | Middle
+    | Bottom
+
+type [<StringEnum>] [<RequireQualifiedAccess>] LabelOptionsPosition =
+    | Lft
+    | Rt
+    | Top
+    | Bot
+    | Ulft
+    | Urt
+    | Llft
+    | Lrt
+
+type [<AllowNullLiteral>] LabelOptions =
+ abstract anchorX: AnchorX option with get, set
+ abstract anchorY: AnchorY option with get, set
+ abstract autoPosition: bool option with get, set
+ abstract color: string option with get, set
+ abstract display: string option with get, set
+ abstract ``fixed``: bool option with get, set
+ abstract fontSize: float option with get, set
+ abstract highlight: bool option with get, set
+ abstract highlightStrokeColor: string option with get, set
+ abstract highlightStrokeOpacity: float option with get, set
+ abstract layer: float option with get, set
+ abstract needsRegularUpdate: bool option with get, set
+ /// Label offset from the label anchor. The label anchor is determined by position.
+ abstract offset: (float * float) option with get, set
+ abstract parse: bool option with get, set
+ /// Determines the label anchor.
+ abstract position: LabelOptionsPosition option with get, set
+ abstract strokeColor: string option with get, set
+ abstract strokeOpacity: float option with get, set
+ abstract useMathJax: bool option with get, set
+ abstract visible: U2<bool, string> option with get, set
 type [<AllowNullLiteral>] AxisTicks =
-    //abstract anchorX: AnchorX option with get, set
-    //abstract anchorY: AnchorY option with get, set
+    abstract anchorX: AnchorX option with get, set
+    abstract anchorY: AnchorY option with get, set
     abstract label: LabelOptions option with get, set
     abstract drawZero: bool option with get, set
     abstract visible: string option with get, set
+
+
 
 
 
@@ -759,12 +807,7 @@ and [<AllowNullLiteral>] CoordsElementAttributes =
     inherit GeometryElementAttributes
     abstract slideObject: GeometryElement option with get, set
 
-and [<AllowNullLiteral>] PointOptions =
-    abstract ``fixed``: bool with get, set
-    abstract highlight: bool option with get, set
-    abstract snapSizeX: float with get, set
-    abstract snapSizeY: float with get, set
-    abstract snapToGrid: bool with get, set
+
 
 and [<AllowNullLiteral>] GroupAttributes =
     inherit GeometryElementAttributes
@@ -786,15 +829,11 @@ and [<StringEnum>] [<RequireQualifiedAccess>] FaceType =
     | Square
     | [<CompiledName("+")>] PLUS
     | Plus
-    //| [<CompiledName("<>")>] ``<>``
-    | Diamond
-    //| [<CompiledName("^")>] ``^``
-    | TriangleUp
+    | [<CompiledName("<>")>] Diamond
+    | [<CompiledName("^")>] TriangleUp
     | TriangleDown
-    //| [<CompiledName("<")>] ``<``
-    | TriangleLeft
-    //| [<CompiledName(">")>] ``>``
-    | TriangleRight
+    | [<CompiledName("<")>] TriangleLeft
+    | [<CompiledName(">")>] TriangleRight
 
 and [<AllowNullLiteral>] GeometryElementOptions =
     inherit GeometryElementAttributes
@@ -919,6 +958,12 @@ and [<AllowNullLiteral>] BooleanFunction =
 
 and [<AllowNullLiteral>] NumberFunction =
     [<Emit("$0($1...)")>] abstract Invoke: unit -> float
+
+and [<AllowNullLiteral>] StringFunction =
+    [<Emit("$0($1...)")>] abstract Invoke: unit -> string
+
+and StringOrFunction =
+    U2<string, StringFunction>
 
 and NumberOrFunction =
     U2<float, NumberFunction>

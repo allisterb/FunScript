@@ -23,6 +23,8 @@ module Globals =
         [<Emit("{0}.create('polygon', {1}, {2})")>]
         member __.createPolygon(children: float array array, attributes:obj) = stub<Polygon>
 
+        [<Emit("{0}.create('polygon', {1}, {2})")>]
+        member __.createCircle(children: obj array, attributes:obj) = stub<Circle>
 
 [<JS;RequireQualifiedAccess>]
 module JXG =

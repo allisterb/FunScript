@@ -53,19 +53,13 @@ and AxisOptions = {
 }
 
 and AxisTickOptions = {
-    label: LabelOptions
+    //label: LabelOptions
     tickEndings: int array
     drawZero: bool
     visible: Visibility
 }
 
-and LabelOptions = {
-    visible: Visibility
-    anchorX: Anchor
-    anchorY: Anchor
-    fontSize: int
-    offset: int array    
-}
+
 
 and [<StringUnion>] Visibility = Inherit
     
