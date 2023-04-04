@@ -118,6 +118,8 @@ type JSExpr =
                sprintf "%s: %s" name (expr.Print(padding, scope)))
             |> String.concat ", "
          sprintf "{%s}" filling
+      | Apply(PropertyGet(objExpr, m), []) when m.StartsWith("get_") -> sprintf "%s.%s" (objExpr.Print(padding, scope)) (m.Replace("get_", ""))
+      | Apply(PropertyGet(objExpr, m), v::[]) when m.StartsWith("set_") -> sprintf "%s.%s = %s" (objExpr.Print(padding, scope)) (m.Replace("set_", "")) (v.Print(padding, scope))
       | PropertyGet(objExpr, var) ->
          sprintf "%s.%s" (objExpr.Print(padding, scope)) var
       | IndexGet(objExpr, indexExpr) ->
