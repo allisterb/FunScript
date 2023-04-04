@@ -6,9 +6,8 @@
 
   <ItemGroup>
     <Compile Include="Constants.fs" />
-    <Compile Include="Options.fs" />
-    <Compile Include="Board.fs" />
     <Compile Include="GeometryElements.fs" />
+    <Compile Include="Board.fs" />
     <Compile Include="JSXGraph.fs" />
   </ItemGroup>
 
