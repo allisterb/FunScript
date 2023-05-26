@@ -26,6 +26,12 @@ module Globals =
         [<Emit("{0}.create('polygon', {1}, {2})")>]
         member __.createCircle(children: obj array, attributes:obj) = stub<Circle>
 
+
+    let newobj<'a> (x:'a->unit ) =
+        let o = createEmpty<'a>()
+        x(o)
+        o
+
 [<JS;RequireQualifiedAccess>]
 module JXG =
     type JSXGraph() =

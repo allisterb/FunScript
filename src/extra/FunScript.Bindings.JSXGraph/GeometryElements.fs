@@ -72,6 +72,7 @@ type [<AllowNullLiteral>] LabelOptions =
  abstract position: LabelOptionsPosition  with get, set
  abstract strokeColor: string  with get, set
  abstract strokeOpacity: float  with get, set
+ abstract size: int  with get, set
  abstract useMathJax: bool  with get, set
  abstract visible: U2<bool, string>  with get, set
 
@@ -2413,7 +2414,7 @@ type [<StringEnum>] [<RequireQualifiedAccess>] CoordsCopy =
     | ScrCoords
     | UsrCoords
 
-type [<StringEnum>] [<RequireQualifiedAccess>] ChartAttributesChartStyle =
+type [<StringEnum; LowerCaseFirst>] ChartStyle =
     | Bar
     | Pie
     | Line
@@ -2450,7 +2451,7 @@ type [<AllowNullLiteral>] Chart =
 type [<AllowNullLiteral>] ChartAttributes =
     inherit GeometryElementAttributes
     abstract center: PointSpecification  with get, set
-    abstract chartStyle: ChartAttributesChartStyle with get, set
+    abstract chartStyle: ChartStyle with get, set
     abstract colors: ResizeArray<string>  with get, set
     abstract fillcolor: string  with get, set
     /// Gradient type.
@@ -2470,7 +2471,6 @@ type [<AllowNullLiteral>] Checkbox =
 type [<AllowNullLiteral>] CheckboxAttributes =
     inherit TextAttributes
     abstract ``checked``: bool  with get, set
-
 
 
 type [<AllowNullLiteral>] CircumcircleSector =
