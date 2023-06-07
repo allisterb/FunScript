@@ -37,5 +37,8 @@ module JXG =
     type JSXGraph() =
         [<Emit("JXG.JSXGraph.initBoard({0}, {1})")>]
         static member initBoard(box:string, attr:obj) = stub<Board>
+    
+    [<Emit("JXG.toFixed({0}, {1})")>]
+    let toFixed (f:float, n:int) = stub<string>
 
         
