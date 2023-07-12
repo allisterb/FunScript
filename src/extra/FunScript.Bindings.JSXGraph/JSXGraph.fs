@@ -41,4 +41,7 @@ module JXG =
     [<Emit("JXG.toFixed({0}, {1})")>]
     let toFixed (f:float, n:int) = stub<string>
 
+    [<Emit("JXG.hsv2rgb({0}, {1}, {2})")>]
+    let hsv2rgb (h:float, s:float, v:float) = stub<string>
+
         

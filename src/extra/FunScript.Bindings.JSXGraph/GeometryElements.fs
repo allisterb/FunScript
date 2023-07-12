@@ -2487,6 +2487,9 @@ type [<AllowNullLiteral>] CircumcircleSectorOptions =
 type [<AllowNullLiteral>] Comb =
     inherit Curve
 
+type [<AllowNullLiteral>] Derivative =
+    inherit Curve
+
 type [<AllowNullLiteral>] CombAttributes =
     inherit CurveAttributes
     abstract angle: float  with get, set
@@ -2599,6 +2602,72 @@ type [<StringEnum>] [<RequireQualifiedAccess>] TransformationType =
 type [<AllowNullLiteral>] TurtleOptions =
     inherit GeometryElementOptions
     abstract arrow: ArrowOptions  with get, set
+
+type [<AllowNullLiteral>] Curve3DAttributes =
+    inherit CurveAttributes
+
+type [<AllowNullLiteral>] Curve3D =
+    inherit Curve
+
+type [<AllowNullLiteral>] Line3DAttributes =
+    inherit LineAttributes
+
+type [<AllowNullLiteral>] Line3D =
+    inherit Line
+
+type [<AllowNullLiteral>] Plane3DAttributes =
+    inherit GeometryElementAttributes
+    abstract mesh3d: {| visible: bool option |} option with get, set
+
+type [<AllowNullLiteral>] Plane3D =
+    inherit GeometryElement
+
+type [<AllowNullLiteral>] Point3DAttributes =
+    inherit GeometryElementAttributes
+
+type [<AllowNullLiteral>] Point3D =
+    abstract X: unit -> float
+    abstract Y: unit -> float
+    abstract Z: unit -> float
+
+type [<AllowNullLiteral>] View3DAttributes =
+    inherit GeometryElementAttributes
+    abstract axesPosition: string option with get, set
+    abstract xAxis: Line3DAttributes option with get, set
+    abstract xPlaneFront: Plane3DAttributes option with get, set
+    abstract xPlaneFrontYAxis: Plane3DAttributes option with get, set
+    abstract xPlaneFrontZAxis: Plane3DAttributes option with get, set
+    abstract xPlaneRear: Plane3DAttributes option with get, set
+    abstract xPlaneRearYAxis: Plane3DAttributes option with get, set
+    abstract xPlaneRearZAxis: Plane3DAttributes option with get, set
+    abstract yAxis: Line3DAttributes option with get, set
+    abstract yPlaneFront: Plane3DAttributes option with get, set
+    abstract yPlaneFrontXAxis: Plane3DAttributes option with get, set
+    abstract yPlaneFrontZAxis: Plane3DAttributes option with get, set
+    abstract yPlaneRear: Plane3DAttributes option with get, set
+    abstract yPlaneRearXAxis: Plane3DAttributes option with get, set
+    abstract yPlaneRearZAxis: Plane3DAttributes option with get, set
+    abstract zAxis: Line3DAttributes option with get, set
+    abstract zPlaneFront: Plane3DAttributes option with get, set
+    abstract zPlaneFrontXAxis: Plane3DAttributes option with get, set
+    abstract zPlaneFrontYAxis: Plane3DAttributes option with get, set
+    abstract zPlaneRear: Plane3DAttributes option with get, set
+    abstract zPlaneRearXAxis: Plane3DAttributes option with get, set
+    abstract zPlaneRearYAxis: Plane3DAttributes option with get, set
+
+type [<AllowNullLiteral>] View3D =
+    inherit GeometryElement
+    abstract add: el: obj -> unit
+    abstract update: unit -> View3D
+    abstract updateRenderer: unit -> View3D
+    abstract project3DTo2D: x: float * y: float * z: float -> float * float * float
+    abstract project3DToCube: c3d: ResizeArray<float> -> ResizeArray<float>
+    abstract intersectionLineCube: p: ResizeArray<float> * d: ResizeArray<float> * r: float -> float
+    abstract isInCube: q: ResizeArray<float> -> bool
+    abstract intersectionPlanePlane: plane1: obj * plane2: obj * ?d: float -> ResizeArray<obj>
+    abstract getMesh: X: obj * Y: obj * Z: obj * interval_u: obj * interval_v: obj -> ResizeArray<obj> * ResizeArray<obj>
+    abstract animateAzimuth: unit -> unit
+    abstract stopAzimuth: unit -> unit
 
 type [<JS; AllowNullLiteral>] JXGOptions =
     abstract angle: AngleOptions with get, set
