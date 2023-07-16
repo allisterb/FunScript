@@ -44,4 +44,7 @@ module JXG =
     [<Emit("JXG.hsv2rgb({0}, {1}, {2})")>]
     let hsv2rgb (h:float, s:float, v:float) = stub<string>
 
+    [<Emit("JXG.deepCopy({0}, {1})")>]
+    let deepCopy<'a> (h:'a, s:obj) = stub<obj>
+
         

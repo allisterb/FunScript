@@ -1069,6 +1069,7 @@ type [<AllowNullLiteral>] PointOptions =
 type [<AllowNullLiteral>] Polygon =
     inherit GeometryElement
     /// References to the points defining the polygon. The last vertex is the same as the first vertex.
+    abstract borders: ResizeArray<Line> with get, set
     abstract vertices: ResizeArray<Point> with get, set
     abstract addPoints: p: Point -> Polygon
     abstract Area: unit -> float
@@ -1100,7 +1101,6 @@ type [<AllowNullLiteral>] Polygon =
     /// Alias for JXG.GeometryElement#show
     abstract showElement: ?borderless: bool -> unit
     abstract updateRenderer: unit -> unit
-
 
 and [<AllowNullLiteral>] PolygonAttributes =
     inherit GeometryElementAttributes
@@ -1236,6 +1236,19 @@ and [<AllowNullLiteral>] LineOptions =
     abstract margin: float  with get, set
     abstract withTicks: bool  with get, set
 
+and [<AllowNullLiteral>] Line =
+    inherit GeometryElement
+    /// Startpoint of the line.
+    abstract point1: Point with get, set
+    /// Endpoint of the line.
+    abstract point2: Point with get, set
+    /// Determines the angle between the positive x axis and the line.
+    abstract getAngle: unit -> float
+    /// The distance between the two points defining the line.
+    abstract L: unit -> float
+    /// Sets an arbitrary number of attributes.
+    abstract setAttribute: attributes: LineAttributes -> Line
+
 and [<AllowNullLiteral>] TicksOptions =
     inherit GeometryElementOptions
     abstract anchor: TicksAttributesAnchor  with get, set
@@ -1312,19 +1325,6 @@ type [<AllowNullLiteral>] PolygonalChainAttributes =
 
 type [<AllowNullLiteral>] PolygonalChainOptions =
     inherit PolygonOptions
-
-type [<AllowNullLiteral>] Line =
-    inherit GeometryElement
-    /// Startpoint of the line.
-    abstract point1: Point with get, set
-    /// Endpoint of the line.
-    abstract point2: Point with get, set
-    /// Determines the angle between the positive x axis and the line.
-    abstract getAngle: unit -> float
-    /// The distance between the two points defining the line.
-    abstract L: unit -> float
-    /// Sets an arbitrary number of attributes.
-    abstract setAttribute: attributes: LineAttributes -> Line
 
 /// Curves are the common object for function graphs, parametric curves, polar curves, and data plots.
 type [<AllowNullLiteral>] Curve =
