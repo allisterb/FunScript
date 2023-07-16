@@ -151,4 +151,5 @@ and [<JS;AllowNullLiteral>] Board =
     /// Zoom factor in the Y direction.
     abstract zoomY: float with get, set
 
-
+    abstract update: unit->unit
+    abstract update: GeometryElement->unit
