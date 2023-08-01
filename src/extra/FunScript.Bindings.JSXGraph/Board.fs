@@ -32,7 +32,8 @@ and [<JS;AllowNullLiteral>] Board =
     /// The current color blindness deficiency.
     /// If color blindness is not emulated at the moment, it's value is 'none'.
     abstract currentCBDef: U2<string, string> with get, set
-    abstract defaultAxes: obj with get, set
+    
+    abstract defaultAxes: {|x:Axis; y:Axis|} with get, set
     /// An array containing all other boards that are updated after this board has been updated.
     abstract dependentBoards: ResizeArray<Board> with get, set
     /// Dimension of the board. Default value is 2.
