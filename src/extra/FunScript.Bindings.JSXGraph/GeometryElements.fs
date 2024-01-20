@@ -2603,11 +2603,20 @@ type [<AllowNullLiteral>] TurtleOptions =
     inherit GeometryElementOptions
     abstract arrow: ArrowOptions  with get, set
 
+type [<AllowNullLiteral>] GeometryElement3D =
+    inherit GeometryElement
+
 type [<AllowNullLiteral>] Curve3DAttributes =
     inherit CurveAttributes
 
 type [<AllowNullLiteral>] Curve3D =
     inherit Curve
+
+type [<AllowNullLiteral>] ParametricSurface3D =
+    inherit GeometryElement3D
+    
+type [<AllowNullLiteral>] Functiongraph3D =
+    inherit ParametricSurface3D
 
 type [<AllowNullLiteral>] Line3DAttributes =
     inherit LineAttributes
@@ -2658,6 +2667,8 @@ type [<AllowNullLiteral>] View3DAttributes =
 type [<AllowNullLiteral>] View3D =
     inherit GeometryElement
     abstract add: el: obj -> unit
+    [<Emit("{0}.create('functiongraph3d', [{1}, {2}, {3}], {4})")>]
+    abstract createFunctiongraph3D: ((float*float)->float)->float[]->float[]->obj->Functiongraph3D
     abstract update: unit -> View3D
     abstract updateRenderer: unit -> View3D
     abstract project3DTo2D: x: float * y: float * z: float -> float * float * float
@@ -2668,6 +2679,10 @@ type [<AllowNullLiteral>] View3D =
     abstract getMesh: X: obj * Y: obj * Z: obj * interval_u: obj * interval_v: obj -> ResizeArray<obj> * ResizeArray<obj>
     abstract animateAzimuth: unit -> unit
     abstract stopAzimuth: unit -> unit
+
+
+
+
 
 type [<JS; AllowNullLiteral>] JXGOptions =
     abstract angle: AngleOptions with get, set
